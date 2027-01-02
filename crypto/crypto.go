@@ -1,3 +1,4 @@
+/*реализация сессий*/
 package crypto
 
 import (
