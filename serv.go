@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/Fyndychek/FileGo.git/crypto"
+	"github.com/Fyndychek/FileGo.git/internal/config"
 )
 
 var (
@@ -202,6 +203,15 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "front.html")
 }
 
+func server_start() {
+	conf, _ := config.Load_config()
+	fmt.Println("Server started at ", conf.Addr)
+	if err := http.ListenAndServe(conf.Addr, nil); err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to start server: %v\n", err)
+		os.Exit(1)
+	}
+}
+
 func main() {
 	/////////////////////////prep
 	if err := loadData(); err != nil {
@@ -261,9 +271,5 @@ func main() {
 		http.Redirect(w, r, "/main", http.StatusSeeOther)
 	})
 	/////////////////////hands
-	fmt.Println("Server started at :8080")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
-		fmt.Fprintf(os.Stderr, "Failed to start server: %v\n", err)
-		os.Exit(1)
-	}
+	server_start()
 }
